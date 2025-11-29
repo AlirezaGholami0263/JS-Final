@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop</title>
+    <link rel="stylesheet" href="node_modules\bootstrap\dist\css\bootstrap.rtl.css">
+    <link rel="stylesheet" href="Style/Style.css">
+</head>
+
+<body class="bg-black">
+    <header class="header container-fluid pb-3 pt-2">
+        <span class="d-block text-white h1 text-center">👜🛒Omid Store</span>
+        <span class="d-block text-white h4 text-center">Omid Store (Berlin , Germany) -10% discount on all
+            products😉</span>
+    </header>
+    <main class=" container-fluid mt-4">
+        <div class="d-flex sss justify-content-center gap-2">
+            <div class="d-flex justify-content-center">
+                <div class="card ms-4 main" style="width: 500px;">
+                    <div class="card-body">
+                        <h5 class="card-title h4 text-white">your Card 📋</h5>
+                        <h6 class="card-subtitle mb-4 mt-4  h5 text-white">Card is Empty</h6>
+                        <p class="card-text"></p>
+                        <a href="#" class="btn btn-warning fw-bold ">Clear Card</a>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="row d-flex justify-content-center gap-2">
+                    <div class="card col-md-3 header" style="width: 18rem;">
+                        <div class="card-body">
+                            <h5 class="card-title h4 text-white">Bluetooth Speaker</h5>
+                            <h6 class="card-subtitle mb-4 mt-4  h5 text-white">Category:Electronics</h6>
+                            <p class="card-text h6 mb-4 text-white">Price $49.99</p>
+                            <a href="#" class="btn btn-warning fw-bold ">Add to Card</a>
+                        </div>
+                    </div>
+                    <div class="card col-md-3 header" style="width: 18rem;">
+                        <div class="card-body">
+                            <h5 class="card-title h4 text-white">Running Shoes</h5>
+                            <h5 class="card-subtitle mb-4 mt-4 h5 text-white">Category:Sport</h6>
+                                <p class="card-text h6 mb-4 text-white">Price $80.99</p>
+                                <a href="#" class="btn btn-warning fw-bold">Add to Card</a>
+                        </div>
+                    </div>
+                    <div class="card col-md-3 header" style="width: 18rem;">
+                        <div class="card-body">
+                            <h5 class="card-title h4 text-white">Coffee Mug</h5>
+                            <h6 class="card-subtitle mb-4 mt-4  h5 text-white">Category:Home</h6>
+                            <p class="card-text h6 mb-4 text-white">Price $13.49</p>
+                            <a href="#" class="btn btn-warning fw-bold">Add to Card</a>
+                        </div>
+                    </div>
+                    <div class="card col-md-3 header" style="width: 18rem;">
+                        <div class="card-body">
+                            <h5 class="card-title h4 text-white">Wireless Mouse</h5>
+                            <h6 class="card-subtitle mb-4 mt-4  h5 text-white">Category:Office</h6>
+                            <p class="card-text h6 mb-4 text-white">Price $26.99</p>
+                            <a href="#" class="btn btn-warning fw-bold">Add to Card</a>
+                        </div>
+                    </div>
+                    <div class="card col-md-3 header" style="width: 18rem;">
+                        <div class="card-body">
+                            <h5 class="card-title h4 text-white">Smart Watch</h5>
+                            <h6 class="card-subtitle mb-4 mt-4  h5 text-white">Category:Tech</h6>
+                            <p class="card-text h6 mb-4 text-white">Price $89.99</p>
+                            <a href="#" class="btn btn-warning fw-bold">Add to Card</a>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        const addToCartButtons = document.querySelectorAll(".header .btn");
+        const cartText = document.querySelector(".main .card-text");
+        const emptyText = document.querySelector(".main .card-subtitle");
+        const clearButton = document.querySelector(".main .btn");
+        let cart = [];
+
+        addToCartButtons.forEach(button => {
+            button.addEventListener("click", event => {
+                event.preventDefault();
+                const box = button.closest(".card");
+                const name = box.querySelector(".card-title").innerText;
+                const price = box.querySelector(".card-text").innerText.replace("Price", "").trim();
+                cart.push({ name, price });
+                renderCart();
+            });
+        });
+
+        function renderCart() {
+            cartText.innerHTML = "";
+
+            if (cart.length === 0) {
+                emptyText.style.display = "block";
+                return;
+            }
+
+            emptyText.style.display = "none";
+
+            cart.forEach((item, i) => {
+                const row = document.createElement("div");
+                row.className = "d-flex justify-content-between align-items-center text-white mb-1";
+                row.innerHTML = `${item.name} — ${item.price}
+            <button class="btn btn-sm btn-danger ms-2" onclick="removeItem(${i})">X</button>`;
+                cartText.appendChild(row);
+            });
+        }
+
+        function removeItem(i) {
+            cart.splice(i, 1);
+            renderCart();
+        }
+
+        clearButton.addEventListener("click", e => {
+            e.preventDefault();
+            cart = [];
+            renderCart();
+        });
+
+    </script>
+</body>
+
+</html>
